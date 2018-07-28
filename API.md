@@ -12,15 +12,15 @@ Components make it possible to split a complex app into independent and reusable
 HEle.createElement(type, props, ...children);
 ```
 
-This method will create a virtual element of the given type. (Both `props` and `children` are optional.)
+This method creates a virtual element of the given type. (Both `props` and `children` are optional.)
 
 ## type
 
 `type` can be one of the following:
 
-- `string` (Such as `'div'`, `'h1'` or `'button'`...)
-- `ComponentConstructor` (The constructor of a sort of components.)
-- `ComponentFactory` (A function that receives the props and returns the result.)
+- **string** Such as `'div'`, `'h1'`, `'button'` and so on.
+- **ComponentConstructor** A component constructor.
+- **ComponentFactory** A factory function that receives the props and returns the result.
 
 ## props
 
@@ -40,13 +40,17 @@ The value of this prop must be a [reference](#helereference). The `current` prop
 
 A prop whose name starts with `'on'` means an event listener. The event name after `'on'` is case-sensitive(it will be directly passed to `element.addEventListener`), and it can be followed with one or more options(`'capture'`, `'nonpassive'` or `'once'`), for example, `'ontouchmoveNonpassiveCapture'`, `'onDOMContentLoadedOnce'` and so on. (It only works if `type` is a string too.)
 
+## children
+
+Other arguments will be the childNodes of the element if `type` is a string, or be passed to the component constructor/factory as `props.children`.
+
 # HEle.createFactory
 
 ```js
 HEle.createFactory(type);
 ```
 
-This method will create a component factory of the given type. (The possible values of `type` are exactly the same as `HEle.createElement`)
+This method creates a component factory of the given type. (The possible values of `type` are exactly the same as `HEle.createElement`)
 
 # render
 
@@ -54,7 +58,7 @@ This method will create a component factory of the given type. (The possible val
 HEle.render(element, root);
 ```
 
-This method will render the virtual element(s) to the DOM. (It will first remove all the children of `root`.)
+This method renders the virtual element(s) to the DOM. (It will first remove all the children of `root`.)
 
 # HEle.Fragment
 
