@@ -1,2 +1,2 @@
-- [Home](./Home)
-- [API](./API/index.md)
+- [Home](Home)
+- [API](index.md)
