@@ -38,7 +38,7 @@ will result in:
 
 ## states
 
-This is a user-defined property of a component which contains the data that may change over time. Remember to use [`update`](#update) or [`requestUpdate`](#requestUpdate) to update the states anywhere except in [`constructor`](#constructor).
+This is a user-defined property of a component which contains the data that may change over time. Remember to use [`update`](#update) or [`requestUpdate`](#requestupdate) to update the states anywhere except in [`constructor`](#constructor).
 
 ## render
 
