@@ -6,4 +6,4 @@ A front-end UI lib.
 
 # Links
 
-- [API](index.md)
+- [API](index)

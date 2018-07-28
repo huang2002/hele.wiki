@@ -4,7 +4,7 @@ This is the entry point to `hele`. If you load `hele` from a script tag, all the
 
 # HEle.Component
 
-Components make it possible to split a complex app into independent and reusable pieces. See [HEle.Component](Component.md).
+Components make it possible to split a complex app into independent and reusable pieces. See [HEle.Component](Component).
 
 # HEle.createElement
 
