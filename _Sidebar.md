@@ -1,3 +1,5 @@
+# Links
 - [Home](Home)
+- [GettingStarted](GettingStarted)
 - [API](API)
-- [API-Component](API-Component)
+- [Changelog](https://github.com/huang2002/hele/blob/master/CHANGELOG.md)
