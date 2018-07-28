@@ -1,2 +1,2 @@
 - [Home](Home)
-- [API](index)
+- [API](API)
