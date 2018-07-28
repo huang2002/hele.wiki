@@ -1,0 +1,90 @@
+# HEle
+
+This is the entry point to `hele`. If you load `hele` from a script tag, all the APIs are avaliable on the `HEle` global. If you use `hele` as a module, you can write `import HEle from 'hele'` or `var HEle = require('hele')`.
+
+# HEle.Component
+
+Components make it possible to split a complex app into independent and reusable pieces. See [HEle.Component](./Component.md).
+
+# HEle.createElement
+
+```js
+HEle.createElement(type, props, ...children);
+```
+
+This method will create a virtual element of the given type. (Both `props` and `children` are optional.)
+
+## type
+
+`type` can be one of the following:
+
+- `string` (Such as `'div'`, `'h1'` or `'button'`...)
+- `ComponentConstructor` (The constructor of a sort of components.)
+- `ComponentFactory` (A function that receives the props and returns the result.)
+
+## props
+
+`props` is an object that tell the properties. If `type` is a string, it will be treated as the attribute list of the element, otherwise it will be passed to the constructor or the factory.
+
+In addition, some special props will be handled differently:
+
+### ref
+
+The value of this prop must be a [reference](#helereference). The `current` property of that reference will be set to the DOM element if `type` is a string, or the component if `type` is a constructor, or `undefined` if `type` is a factory.
+
+### style
+
+`style` prop stands for the style of the element, and it can be either a string(like an attribute of the element) or an object which represents a style list. (It only works if `type` is a string.)
+
+### on
+
+A prop whose name starts with `'on'` means an event listener. The event name after `'on'` is case-sensitive(it will be directly passed to `element.addEventListener`), and it can be followed with one or more options(`'capture'`, `'nonpassive'` or `'once'`), for example, `'ontouchmoveNonpassiveCapture'`, `'onDOMContentLoadedOnce'` and so on. (It only works if `type` is a string too.)
+
+# HEle.createFactory
+
+```js
+HEle.createFactory(type);
+```
+
+This method will create a component factory of the given type. (The possible values of `type` is exactly the same as `HEle.createElement`)
+
+# render
+
+```js
+HEle.render(element, root);
+```
+
+This method will render the virtual element(s) to the DOM. (It will first remove all the children of `root`.)
+
+# HEle.Fragment
+
+The `Fragment` component lets you create multiple elements without an extra container element.
+
+For example,
+
+```jsx
+HEle.render(
+    <HEle.Fragment>
+        <h1>Foo</h1>
+        <h2>Bar</h2>
+    </HEle.Fragment>,
+    document.getElementById('div#root')
+);
+```
+
+will result in:
+
+```html
+<div id="root">
+    <h1>Foo</h1>
+    <h2>Bar</h2>
+</div>
+```
+
+# HEle.Reference
+
+In some cases, you may want to keep a reference to a component or an element, so, `HEle.Reference` is there. Create a reference via `new HEle.Reference()` or `component.createRef(name)`, pass it as a `ref` prop to the component/element and use `reference.current` to access what you want.
+
+# Internals
+
+Usually you don't need to know them, and it is not recommended to use them in most cases. If you do want to know or use them, please read the declaration files in `typings` folder or the source files in `src` folder.
