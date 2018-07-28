@@ -38,7 +38,7 @@ will result in:
 
 ## states
 
-This is a user-defined property of a component which contains the data that may change over time. Remember to use [`update`](#update) or [`requestUpdate`](#requestupdate) to update the states anywhere except in [`constructor`](#constructor).
+This is a user-defined property of a component which contains the data that may change over time. **Remember to use [`update`](#update) or [`requestUpdate`](#requestupdate) to update the states anywhere except in [`constructor`](#constructor).**
 
 ## render
 
@@ -92,7 +92,7 @@ Several update requests submitted in a short time may be handled by `hele` toget
 requestUpdate(callback)
 ```
 
-This method is similar to `update`, but it accepts a callback which will be called when the component is exactly being updated. The callback should receives latest states and returns newer states.
+This method is similar to `update`, but it accepts a callback which will be called when the component is exactly being updated. The callback should receives the latest states and returns newer states.
 
 A possible use case:
 
