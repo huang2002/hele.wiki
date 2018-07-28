@@ -4,7 +4,7 @@ This is the entry point to `hele`. If you load `hele` from a script tag, all the
 
 # HEle.Component
 
-Components make it possible to split a complex app into independent and reusable pieces. See [HEle.Component](Component).
+Components make it possible to split a complex app into independent and reusable pieces. See [API-Component](API-Component).
 
 # HEle.createElement
 
@@ -46,7 +46,7 @@ A prop whose name starts with `'on'` means an event listener. The event name aft
 HEle.createFactory(type);
 ```
 
-This method will create a component factory of the given type. (The possible values of `type` is exactly the same as `HEle.createElement`)
+This method will create a component factory of the given type. (The possible values of `type` are exactly the same as `HEle.createElement`)
 
 # render
 
@@ -83,7 +83,7 @@ will result in:
 
 # HEle.Reference
 
-In some cases, you may want to keep a reference to a component or an element, so, `HEle.Reference` is there. Create a reference via `new HEle.Reference()` or `component.createRef(name)`, pass it as a `ref` prop to the component/element and use `reference.current` to access what you want.
+In some cases, you may want to keep a reference to a component or an element, so `HEle.Reference` is there. Create a reference via `new HEle.Reference()` or `component.createRef(name)`, pass it as a `ref` prop to the component/element and use `reference.current` to access what you want.
 
 # Internals
 
