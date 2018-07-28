@@ -160,7 +160,7 @@ This method is called after a component is updated and receives the snapshot ret
 onWillUnmount()
 ```
 
-This method will be called before the element of a component is removed. Clean things of a component here.
+This method will be called before the element of a component is removed. Clean things of the component here.
 
 ## onDidUnmount
 
@@ -168,7 +168,7 @@ This method will be called before the element of a component is removed. Clean t
 onDidUnmount()
 ```
 
-This method will be called after the element of a component is removed. The life of a component ends here.
+This method will be called after the element of a component is removed. The life of the component ends here.
 
 ## onUncaughtError
 
@@ -176,7 +176,7 @@ This method will be called after the element of a component is removed. The life
 onUncaughtError(error)
 ```
 
-This method is called when one of the following methods throws:
+This method is called when one of the following methods throws an error:
 
 - onWillMount
 - onDidMount
