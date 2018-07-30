@@ -68,10 +68,12 @@ For example,
 
 ```jsx
 HEle.render(
-    <HEle.Fragment>
-        <h1>Foo</h1>
-        <h2>Bar</h2>
-    </HEle.Fragment>,
+    (
+        <HEle.Fragment>
+            <h1>Foo</h1>
+            <h2>Bar</h2>
+        </HEle.Fragment>
+    ),
     document.getElementById('div#root')
 );
 ```
@@ -83,6 +85,25 @@ will result in:
     <h1>Foo</h1>
     <h2>Bar</h2>
 </div>
+```
+
+# HEle.Portal
+
+The `Portal` component provides a better way to render children into a specified container node. This may be useful if you need the children to be somewhere else. (e.g. dialogs, tooltips and so on.)
+
+You can use `container` prop to specify a container node. If `container` is not specified, a `div` appended to `document.body` will be created to contain the children.
+
+For instance:
+
+```jsx
+HEle.render(
+    (
+        <HEle.Portal container={document.getElementById('portal')}>
+            <p>I'll be in #portal instead of #root!</p>
+        </HEle.Portal>
+    ),
+    document.getElementById('root')
+);
 ```
 
 # HEle.Reference
