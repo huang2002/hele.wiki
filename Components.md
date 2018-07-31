@@ -2,7 +2,7 @@
 
 Components are the blocks of an app. Here is an introduction to the idea of components:
 
-## Component factory
+## Component Factory
 
 The simplest way to define a component is to write a function like this:
 
@@ -14,7 +14,7 @@ function Greeting(props) {
 
 A component factory receives props and returns an element. Component factories are usually used to create simple components.
 
-## Component class
+## Component Class
 
 You can also use a class to define a component:
 

@@ -1,6 +1,6 @@
-# Getting started
+# Getting Started
 
-Before started, please make sure that you are familiar with JavaScript and HTML, or it may not be suitable to learn to use a lib like this.
+Before start, please make sure that you are familiar with JavaScript and HTML, or it may not be suitable to learn to use a lib like this.
 
 If you are ready, let's start:
 
