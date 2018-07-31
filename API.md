@@ -87,6 +87,15 @@ will result in:
 </div>
 ```
 
+A short syntax: (available in Babel v7.0.0-beta.31 and above, TypeScript v2.6.2 and above...)
+
+```jsx
+<>
+    <li>A</li>
+    <li>B</li>
+</>
+```
+
 # HEle.Portal
 
 The `Portal` component provides a better way to render children into a specified container node. This may be useful if you need the children to be somewhere else. (e.g. dialogs, tooltips and so on.)

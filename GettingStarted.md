@@ -1,5 +1,6 @@
 # Getting started
 
-- [Use `hele`](Use)
+- [Use `hele`](Usage)
+- [JSX](JSX)
 
 (TBC)
