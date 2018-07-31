@@ -13,7 +13,7 @@ const element = ( // Parentheses usually make your codes prettier.
         <p>JSX tags may contain children.</p>
 
         Props can be passed like this:
-        <div id="sidebar"></d>
+        <div id="sidebar"></div>
 
         You can also use the self closing form of a tag if there are no children:
         <div id="sidebar" />
@@ -67,18 +67,14 @@ For more information about `babel`, see [babeljs.io](https://babeljs.io).
 
 `TypeScript` supports `JSX` out of the box.
 
-You need to set the `tsconfig.json` like this:
+You need to set some settings in the `tsconfig.json` like this:
 
 ```json
 {
-    // ...
     "compilerOptions": {
-        // ...
         "jsx": "react",
         "jsxFactory": "HEle.createElement",
-        // ...
-    },
-    // ...
+    }
 }
 ```
 
