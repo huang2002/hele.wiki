@@ -74,7 +74,7 @@ constructor(props) {
 }
 ```
 
-This is the only place to set the states directly. You should use [`update`](#update) or [`requestUpdate`](#requestUpdate) anywhere else or the component may not act properly.
+**This is the only place to set the states directly. You should use [`update`](#update) or [`requestUpdate`](#requestUpdate) anywhere else or the component may not act properly.**
 
 ## update
 
