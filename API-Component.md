@@ -36,6 +36,33 @@ will result in:
 </div>
 ```
 
+### props.children
+
+This is a special property on `props` standing for the children of a component:
+
+```jsx
+class Wrapper extends HEle.Component {
+    render() {
+        return (
+            <div>
+                <h1>These are my children:</h1>
+                {this.props.children}
+            </div>
+        );
+    }
+}
+HEle.render(
+    (
+        <Wrapper>
+            <p>Child 0</p>
+            <p>Child 1</p>
+            <p>Child 2</p>
+        </Wrapper>
+    ),
+    document.getElementById('root')
+);
+```
+
 ## states
 
 This is a user-defined property of a component which contains the data that may change over time. **Remember to use [`update`](#update) or [`requestUpdate`](#requestupdate) to update the states anywhere except in [`constructor`](#constructor).**

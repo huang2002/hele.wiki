@@ -46,5 +46,3 @@ HEle.render(
 ```
 
 For more detailed information, see [API-Component](API-Component).
-
-(TBC)
