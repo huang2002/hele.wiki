@@ -55,10 +55,10 @@ This method creates a component factory of the given type. (The possible values 
 # render
 
 ```js
-HEle.render(element, root);
+HEle.render(element, root, deepClear);
 ```
 
-This method renders the virtual element(s) to the DOM. (It will first remove all the children of `root`.)
+This method renders `element` to `root`. (It will first remove all the children of `root`. By default, it is a deep removal, if you want a shallow one, pass `false` as the third parameter.)
 
 # HEle.Fragment
 
