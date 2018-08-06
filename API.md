@@ -34,7 +34,11 @@ The value of this prop must be a [reference](#helereference). The `current` prop
 
 ### style
 
-`style` prop stands for the style of the element, and it can be either a string(like an attribute of the element) or an object which represents a style list. (It only works if `type` is a string.)
+`style` prop stands for the style of the element, and it can be either a string(like an attribute of the element) or an object which represents a style list. (Only when `type` is a string.)
+
+### class
+
+This prop can be either a string or an array. If it is any array, then only the strings in it will be joined together and set to the element. (It only works if `type` is a string.)
 
 ### on
 
