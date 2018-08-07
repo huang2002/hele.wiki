@@ -9,5 +9,3 @@ If you are ready, let's start:
 3. [Hello world](HelloWorld)
 4. [Components](Components)
 5. [States & Hooks](StatesAndHooks)
-
-(TBC)

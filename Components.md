@@ -26,8 +26,6 @@ class Greeting extends HEle.Component {
 }
 ```
 
-Or [`hele-create-class`](https://www.npmjs.com/package/hele-create-class);
-
 Class components are usually used to create complex components because they have [something](StatesAndHooks) special.
 
 ## Tips

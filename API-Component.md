@@ -1,6 +1,6 @@
 # HEle.Component
 
-To define a component class, just subclass `HEle.Component`. ([`render`](#render) is the only method you must implement, that is, all the other methods describled on this page are optional.)
+To define a component class, just subclass `HEle.Component`: ([`render`](#render) is the only method you must implement, that is, all the other methods describled on this page are optional.)
 
 ```jsx
 class MyComponent extends HEle.Component {
@@ -9,6 +9,8 @@ class MyComponent extends HEle.Component {
     }
 }
 ```
+
+Or try [`hele-create-class`](https://www.npmjs.com/package/hele-create-class).
 
 ## props
 

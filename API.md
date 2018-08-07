@@ -123,6 +123,31 @@ HEle.render(
 
 In some cases, you may want to keep a reference to a component or an element, so `HEle.Reference` is there. Create a reference via `new HEle.Reference()` or `component.createRef(name)`, pass it as a `ref` prop to the component/element and use `reference.current` to access what you want.
 
-# Internals
+# HEle.Ticker
 
-Usually you don't need to know them, and it is not recommended to use them in most cases. If you do want to know or use them, please read the declaration files in `typings` folder or the source files in `src` folder.
+`Ticker` manages component updating and there are some options:
+
+## HEle.Ticker.tickMethod
+
+```js
+HEle.Ticker.tickMethod(callback)
+```
+
+This method decides how the tick callback is handled. By default, it is set to `HEle.defaultTickMethod` which calls `requestAnimationFrame` internally. You may set your own method like this if needed:
+
+```js
+// If you set it like this, then updates will be processed every 100ms.
+HEle.Ticker.tickMethod = (callback) => {
+    setTimeout(() => {
+        callback();
+    }, 100);
+};
+```
+
+## HEle.Ticker.maxUpdateCountPerTick
+
+This property tells how many updates the ticker should handle each tick.
+
+## HEle.Ticker.maxClearCountPerTick
+
+This property tells how many clear checks the ticker should do each tick.
