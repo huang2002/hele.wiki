@@ -170,7 +170,7 @@ By default, this method use an internal method to compare the two states and ret
 ## onWillUpdate
 
 ```js
-onWillUpdate()
+onWillUpdate(newStates)
 ```
 
 This method is called before a component is updated. The return value of this method will be passed to [`onDidUpdate`](#ondidupdate), so you can take a snapshot here.
