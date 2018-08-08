@@ -224,7 +224,7 @@ The error will passed to this method, and by default, the method will report it 
 createRef(name)
 ```
 
-This method creates a [reference](API#reference) and stores it in [`refs`](#refs).
+This method returns the [reference](API#reference) stored in [`refs`](#refs) according to `name`. If it doesn't exist, then a new one will be created, stored and returned.
 
 ## refs
 
