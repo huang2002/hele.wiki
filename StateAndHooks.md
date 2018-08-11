@@ -1,6 +1,6 @@
-# States & Hooks
+# State & Hooks
 
-A component class instance have its states and lifecycle hooks. Let's see an example to learn what they are:
+A component class instance have its state and lifecycle hooks. Let's see an example to learn what they are:
 
 ```jsx
 // A clock component is defined here:
@@ -8,8 +8,8 @@ class Clock extends HEle.Component {
 
     constructor(props) {
         super(props);
-        // Initialize the `states` property:
-        this.states = {
+        // Initialize the state:
+        this.state = {
             date: new Date()
         };
     }
@@ -18,7 +18,7 @@ class Clock extends HEle.Component {
     onWillMount() {
         // Setup a timer here:
         this.timer = setInterval(() => {
-            // Update the `states` property by calling `update`:
+            // Update the state by calling `update`:
             this.update({
                 date: new Date()
             });
@@ -27,7 +27,7 @@ class Clock extends HEle.Component {
 
     render() {
         // Render the time:
-        return <p>{ this.states.date.toString() }</p>;
+        return <p>{ this.state.date.toString() }</p>;
     }
 
     // Another lifecycle hook:

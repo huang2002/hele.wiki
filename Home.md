@@ -8,7 +8,7 @@ A front-end UI lib.
 
 ## Declarative
 
-Just declare the components to create interactive UIs which will act according to the states.
+Just declare components to create interactive UIs which will act according to states.
 
 ## Component-based
 

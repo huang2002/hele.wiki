@@ -8,4 +8,4 @@ If you are ready, let's start:
 2. [JSX](JSX)
 3. [Hello world](HelloWorld)
 4. [Components](Components)
-5. [States & Hooks](StatesAndHooks)
+5. [State & Hooks](StateAndHooks)

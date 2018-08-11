@@ -26,7 +26,7 @@ class Greeting extends HEle.Component {
 }
 ```
 
-Class components are usually used to create complex components because they have [something](StatesAndHooks) special.
+Class components are usually used to create complex components because they have [something](StateAndHooks) special.
 
 ## Tips
 
