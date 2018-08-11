@@ -69,6 +69,10 @@ HEle.render(
 
 This is a user-defined property of a component which contains the data that may change over time. **Remember to use [`update`](#update) or [`requestUpdate`](#requestupdate) to update the state anywhere except in [`constructor`](#constructor).**
 
+## context
+
+This property stands for the context of a component. For more infomation about this, see [API-Context](API-Context).
+
 ## render
 
 ```js
@@ -85,16 +89,16 @@ This method tells the UI structure of a component and is required in all class s
 ## constructor
 
 ```js
-constructor(props)
+constructor(props, context)
 ```
 
-**If you implement your own constructor, remember to write `super(props)` first.**
+**If you implement your own constructor, remember to write `super(props, context);` first.**
 
 A typical constructor should be like this:
 
 ```js
-constructor(props) {
-    super(props);
+constructor(props, context) {
+    super(props, context);
     // Initialize the state
     this.state = { someState: initialValue };
     // Bind some methods
@@ -127,8 +131,8 @@ A possible use case:
 
 ```jsx
 class Counter extends HEle.Component {
-    constructor(props) {
-        super(props);
+    constructor(props, context) {
+        super(props, context);
         this.state = { count: 0 };
     }
     render() {

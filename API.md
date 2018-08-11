@@ -62,7 +62,7 @@ This method creates a component factory of the given type. (The possible values 
 HEle.render(element, root, deepClear);
 ```
 
-This method renders `element` to `root`. (It will first remove all the children of `root`. By default, it is a deep removal, if you want a shallow one, pass `false` as the third parameter.)
+This method renders `element` to `root`. (It will first remove the children of `root`. By default, it is a deep removal, if you want a shallow one, pass `false` as the third parameter.)
 
 # HEle.Fragment
 
@@ -104,7 +104,7 @@ A short syntax: (available in Babel v7.0.0-beta.31 and above, TypeScript v2.6.2 
 
 The `Portal` component provides a better way to render children into a specified container node. This may be useful if you need the children to be somewhere else. (e.g. dialogs, tooltips and so on.)
 
-You can use `container` prop to specify a container node. If `container` is not specified, a `div` appended to `document.body` will be created to contain the children.
+You can use `container` prop to specify a container node. If `container` is not specified, a `div` appended to `document.body` will be created to contain the children. In addition, there is an optional `deepClear` prop which will be passed to [render](#render) directly.
 
 For instance:
 
@@ -118,6 +118,10 @@ HEle.render(
     document.getElementById('root')
 );
 ```
+
+# Context
+
+The `Context` component lets you pass a `value` prop as the context of descendants. For more infomation about it, see [API-Context](API-Context).
 
 # HEle.Reference
 
