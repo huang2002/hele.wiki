@@ -38,7 +38,7 @@ HEle.render(
 );
 ```
 
-In addition, context components can be nested and each descendant one will mix its `value` with its `context` using `Object.assign`.
+Context components can also be nested and each descendant one will mix its `value` with its `context` using `Object.assign`.
 
 So,
 
@@ -61,4 +61,21 @@ prints:
 
 ```js
 { hello: 'world', foo: 'bar', name: 'Peter' }
+```
+
+In addition, the `value` prop is stored as the `state` of each context component, so if you want to update the `value`, just update the `context` like this:
+
+```jsx
+class App extends HEle.Component {
+    updateContext(newValue) {
+        this.refs.get('context').update(newValue);
+    }
+    render() {
+        return (
+            <Context value={/* ... */} ref={this.createRef('context')}>
+                {/* ... */}
+            </Context>
+        );
+    }
+}
 ```
