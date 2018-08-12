@@ -7,5 +7,6 @@ If you are ready, let's start:
 1. [Usage](Usage)
 2. [JSX](JSX)
 3. [Hello world](HelloWorld)
-4. [Components](Components)
-5. [State & Hooks](StateAndHooks)
+4. [Component](Component)
+5. [State&Hooks](StateAndHooks)
+6. [Context](Context)

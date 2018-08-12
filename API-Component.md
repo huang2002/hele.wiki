@@ -38,7 +38,7 @@ will result in:
 </div>
 ```
 
-### props.children
+### children
 
 This is a special property on `props` standing for the children of a component:
 
@@ -71,12 +71,12 @@ This is a user-defined property of a component which contains the data that may 
 
 ## context
 
-This property stands for the context of a component. For more infomation about this, see [API-Context](API-Context).
+This property stands for the context of a component. For more information about this, see [Context](Context).
 
 ## render
 
 ```js
-render()
+render();
 ```
 
 This method tells the UI structure of a component and is required in all class subclassing `HEle.Component`. It should return one of the following types:
@@ -89,7 +89,7 @@ This method tells the UI structure of a component and is required in all class s
 ## constructor
 
 ```js
-constructor(props, context)
+constructor(props, context);
 ```
 
 **If you implement your own constructor, remember to write `super(props, context);` first.**
@@ -112,7 +112,7 @@ constructor(props, context) {
 ## update
 
 ```js
-update(newState)
+update(newState);
 ```
 
 Call this method and pass what changes to it to submit an update request.
@@ -122,10 +122,12 @@ Several update requests submitted in one tick will be handled by `hele` together
 ## requestUpdate
 
 ```js
-requestUpdate(callback)
+requestUpdate(callback);
 ```
 
-This method is similar to `update`, but it accepts a callback which will be called when the component is exactly being updated. The callback should receives the latest state and returns what changes.
+This method is similar to `update`, but it accepts a callback which will be called when the component is exactly being updated. The callback should receives the latest `state` and updates the it or returns a new one to replace it.
+
+Please note that the `state` parameter is a shallow copy of the original one, so `state.foo++` is okay while `state.foo.bar++` will lead to a bug. If you want to modify some deep properties, please return a new state to replace the old one.
 
 A possible use case:
 
@@ -140,7 +142,9 @@ class Counter extends HEle.Component {
     }
     count() {
         // This ensures that `count` is increased correctly.
-        this.requestUpdate(oldState => ({ count: oldState.count + 1 }));
+        this.requestUpdate(state => { 
+            state.count++;
+        });
     }
 }
 ```
@@ -148,7 +152,7 @@ class Counter extends HEle.Component {
 ## onWillMount
 
 ```js
-onWillMount()
+onWillMount();
 ```
 
 This method will be called before the element of a component is created. Loading resources for a component usually starts here.
@@ -156,7 +160,7 @@ This method will be called before the element of a component is created. Loading
 ## onDidMount
 
 ```js
-onDidMount()
+onDidMount();
 ```
 
 This method will be called after the element of a component is created. DOMs can be accessed now.
@@ -164,7 +168,7 @@ This method will be called after the element of a component is created. DOMs can
 ## shouldUpdate
 
 ```js
-shouldUpdate(oldState, newState)
+shouldUpdate(oldState, newState);
 ```
 
 This method tells whether a component should be updated according to `oldState` and `newState` and will be called after all the update requests have been handled.
@@ -174,7 +178,7 @@ By default, this method use an internal method to compare the two states and ret
 ## onWillUpdate
 
 ```js
-onWillUpdate(newState)
+onWillUpdate(newState);
 ```
 
 This method is called before a component is updated. The return value of this method will be passed to [`onDidUpdate`](#ondidupdate), so you can take a snapshot here.
@@ -182,7 +186,7 @@ This method is called before a component is updated. The return value of this me
 ## onDidUpdate
 
 ```js
-onDidUpdate(snapshot)
+onDidUpdate(snapshot);
 ```
 
 This method is called after a component is updated and receives the snapshot returned by [`onWillUpdate`](#onwillupdate).
@@ -190,7 +194,7 @@ This method is called after a component is updated and receives the snapshot ret
 ## onWillUnmount
 
 ```js
-onWillUnmount()
+onWillUnmount();
 ```
 
 This method will be called before the element of a component is removed. Clean things of the component here.
@@ -198,7 +202,7 @@ This method will be called before the element of a component is removed. Clean t
 ## onDidUnmount
 
 ```js
-onDidUnmount()
+onDidUnmount();
 ```
 
 This method will be called after the element of a component is removed. The life of the component ends here.
@@ -206,7 +210,7 @@ This method will be called after the element of a component is removed. The life
 ## onUncaughtError
 
 ```js
-onUncaughtError(error)
+onUncaughtError(error);
 ```
 
 This method is called when one of the following methods throws an error:
@@ -225,7 +229,7 @@ The error will passed to this method, and by default, the method will report it 
 ## createRef
 
 ```js
-createRef(name)
+createRef(name);
 ```
 
 This method returns the [reference](API#reference) stored in [`refs`](#refs) according to `name`. If it doesn't exist, then a new one will be created, stored and returned.

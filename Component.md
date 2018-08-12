@@ -30,5 +30,5 @@ Class components are usually used to create complex components because they have
 
 ## Tips
 
-- Use component factories for simple components which only need props.
-- Use composition instead of inheritance to reuse code between components.
+- Use component factories for simple components that only need props (and maybe contexts).
+- Use composition to reuse code between components instead of inheritance.

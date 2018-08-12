@@ -30,4 +30,4 @@ HEle.render(
 
 This displays a heading saying "Hello, world!" on the page.
 
-Let's go on: [Components](Components)
+Let's go on: [Component](Component)

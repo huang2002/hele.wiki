@@ -1,6 +1,4 @@
-# hele
-
-(Pronounced as h-ele)
+# HEle
 
 A front-end UI lib.
 

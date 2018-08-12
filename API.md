@@ -2,11 +2,11 @@
 
 This is the entry point to `hele`. If you load `hele` from a script tag, all the APIs are avaliable on the `HEle` global. If you use `hele` as a module, you can write `import HEle from 'hele'` or `var HEle = require('hele')`.
 
-# HEle.Component
+# Component
 
 Components make it possible to split a complex app into independent and reusable pieces. See [API-Component](API-Component).
 
-# HEle.createElement
+# createElement
 
 ```js
 HEle.createElement(type, props, ...children);
@@ -46,9 +46,8 @@ A prop whose name starts with `'on'` means an event listener. The event name aft
 
 ## children
 
-Other arguments will be the childNodes of the element if `type` is a string, or be passed to the component constructor/factory as `props.children`.
-
-# HEle.createFactory
+Other arguments will be the childNodes of the element if `type` is a string, or be passed to the component constructor/factory as `pr
+# createFactory
 
 ```js
 HEle.createFactory(type);
@@ -64,7 +63,7 @@ HEle.render(element, root, deepClear);
 
 This method renders `element` to `root`. (It will first remove the children of `root`. By default, it is a deep removal, if you want a shallow one, pass `false` as the third parameter.)
 
-# HEle.Fragment
+# Fragment
 
 The `Fragment` component lets you create multiple elements without an extra container element.
 
@@ -100,7 +99,7 @@ A short syntax: (available in Babel v7.0.0-beta.31 and above, TypeScript v2.6.2 
 </>
 ```
 
-# HEle.Portal
+# Portal
 
 The `Portal` component provides a better way to render children into a specified container node. This may be useful if you need the children to be somewhere else. (e.g. dialogs, tooltips and so on.)
 
@@ -121,20 +120,30 @@ HEle.render(
 
 # Context
 
-The `Context` component lets you pass a `value` prop as the context of descendants. For more infomation about it, see [API-Context](API-Context).
+The `Context` component lets you pass a `value` prop as the context of descendants.
 
-# HEle.Reference
+For example:
+
+```jsx
+<HEle.Context value={theme}>
+    <ThemedHeader />
+    <ThemedContent />
+    <ThemedFooter />
+</HEle.Context>
+```
+
+# Reference
 
 In some cases, you may want to keep a reference to a component or an element, so `HEle.Reference` is there. Create a reference via `new HEle.Reference()` or `component.createRef(name)`, pass it as a `ref` prop to the component/element and use `reference.current` to access what you want.
 
-# HEle.Ticker
+# Ticker
 
 `Ticker` manages component updating and there are some options:
 
-## HEle.Ticker.tickMethod
+## Ticker.tickMethod
 
 ```js
-HEle.Ticker.tickMethod(callback)
+HEle.Ticker.tickMethod(callback);
 ```
 
 This method decides how the tick callback is handled. By default, it is set to `HEle.defaultTickMethod` which calls `requestAnimationFrame` internally. You may set your own method like this if needed:
@@ -148,10 +157,10 @@ HEle.Ticker.tickMethod = (callback) => {
 };
 ```
 
-## HEle.Ticker.maxUpdateCountPerTick
+## Ticker.maxUpdateCountPerTick
 
 This property tells how many updates the ticker should handle each tick.
 
-## HEle.Ticker.maxClearCountPerTick
+## Ticker.maxClearCountPerTick
 
 This property tells how many clear checks the ticker should do each tick.

@@ -46,3 +46,5 @@ HEle.render(
 ```
 
 For more detailed information, see [API-Component](API-Component).
+
+Next section: [Context](Context).
