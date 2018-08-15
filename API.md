@@ -8,8 +8,8 @@ Components make it possible to split a complex app into independent and reusable
 
 # createElement
 
-```js
-HEle.createElement(type, props, ...children);
+```ts
+HEle.createElement(type, props, ...children): HElement;
 ```
 
 This method creates a virtual element of the given type. (Both `props` and `children` are optional.)
@@ -49,16 +49,16 @@ A prop whose name starts with `'on'` means an event listener. The event name aft
 Other arguments will be the childNodes of the element if `type` is a string, or be passed to the component constructor/factory as `pr
 # createFactory
 
-```js
-HEle.createFactory(type);
+```ts
+HEle.createFactory(type): ComponentFactory;
 ```
 
 This method creates a component factory of the given type. (The possible values of `type` are exactly the same as `HEle.createElement`)
 
 # render
 
-```js
-HEle.render(element, root, deepClear);
+```ts
+HEle.render(element, root, deepClear): void;
 ```
 
 This method renders `element` to `root`. (It will first remove the children of `root`. By default, it is a deep removal, if you want a shallow one, pass `false` as the third parameter.)
@@ -142,8 +142,8 @@ In some cases, you may want to keep a reference to a component or an element, so
 
 ## Ticker.tickMethod
 
-```js
-HEle.Ticker.tickMethod(callback);
+```ts
+HEle.Ticker.tickMethod(callback): void;
 ```
 
 This method decides how the tick callback is handled. By default, it is set to `HEle.defaultTickMethod` which calls `requestAnimationFrame` internally. You may set your own method like this if needed:

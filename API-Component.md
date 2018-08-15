@@ -76,7 +76,7 @@ This property stands for the context of a component. For more information about 
 ## render
 
 ```js
-render();
+render(): any;
 ```
 
 This method tells the UI structure of a component and is required in all class subclassing `HEle.Component`. It should return one of the following types:
@@ -111,8 +111,8 @@ constructor(props, context) {
 
 ## update
 
-```js
-update(newState);
+```ts
+update(newState): this;
 ```
 
 Call this method and pass what changes to it to submit an update request.
@@ -121,8 +121,8 @@ Several update requests submitted in one tick will be handled by `hele` together
 
 ## requestUpdate
 
-```js
-requestUpdate(callback);
+```ts
+requestUpdate(callback): this;
 ```
 
 This method is similar to `update`, but it accepts a callback which will be called when the component is exactly being updated. The callback should receives the latest `state` and updates the it or returns a new one to replace it.
@@ -151,24 +151,24 @@ class Counter extends HEle.Component {
 
 ## onWillMount
 
-```js
-onWillMount();
+```ts
+onWillMount(): void;
 ```
 
 This method will be called before the element of a component is created. Loading resources for a component usually starts here.
 
 ## onDidMount
 
-```js
-onDidMount();
+```ts
+onDidMount(): void;
 ```
 
 This method will be called after the element of a component is created. DOMs can be accessed now.
 
 ## shouldUpdate
 
-```js
-shouldUpdate(oldState, newState);
+```ts
+shouldUpdate(oldState, newState): boolean;
 ```
 
 This method tells whether a component should be updated according to `oldState` and `newState` and will be called after all the update requests have been handled.
@@ -177,40 +177,40 @@ By default, this method use an internal method to compare the two states and ret
 
 ## onWillUpdate
 
-```js
-onWillUpdate(newState);
+```ts
+onWillUpdate(newState): Snapshot;
 ```
 
 This method is called before a component is updated. The return value of this method will be passed to [`onDidUpdate`](#ondidupdate), so you can take a snapshot here.
 
 ## onDidUpdate
 
-```js
-onDidUpdate(snapshot);
+```ts
+onDidUpdate(snapshot): void;
 ```
 
 This method is called after a component is updated and receives the snapshot returned by [`onWillUpdate`](#onwillupdate).
 
 ## onWillUnmount
 
-```js
-onWillUnmount();
+```ts
+onWillUnmount(): void;
 ```
 
 This method will be called before the element of a component is removed. Clean things of the component here.
 
 ## onDidUnmount
 
-```js
-onDidUnmount();
+```ts
+onDidUnmount(): void;
 ```
 
 This method will be called after the element of a component is removed. The life of the component ends here.
 
 ## onUncaughtError
 
-```js
-onUncaughtError(error);
+```ts
+onUncaughtError(error): void;
 ```
 
 This method is called when one of the following methods throws an error:
@@ -228,8 +228,8 @@ The error will passed to this method, and by default, the method will report it 
 
 ## createRef
 
-```js
-createRef(name);
+```ts
+createRef(name): Reference;
 ```
 
 This method returns the [reference](API#reference) stored in [`refs`](#refs) according to `name`. If it doesn't exist, then a new one will be created, stored and returned.
