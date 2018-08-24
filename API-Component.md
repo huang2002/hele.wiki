@@ -115,7 +115,9 @@ constructor(props, context) {
 update(newState): this;
 ```
 
-Call this method and pass what changes to it to submit an update request.
+Call this method to it to submit an update request.
+
+If both the old state and the new one are normal objects(e.g.`{ foo: 'bar' }`), then they will be combined, otherwise, the new one will replace the old one.
 
 Several update requests submitted in one tick will be handled by `hele` together to improve the performance. So remember that this method will not change the state immediately.
 
