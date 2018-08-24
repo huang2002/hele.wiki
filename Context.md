@@ -80,4 +80,4 @@ class App extends HEle.Component {
 }
 ```
 
-By the way, nodes can also get their context via their `context` property.
+By the way, nodes can also get their contexts via their `context` properties.
