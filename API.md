@@ -150,17 +150,17 @@ This method decides how the tick callback is handled. By default, it is set to `
 
 ```js
 // If you set it like this, then updates will be processed every 100ms.
-HEle.Ticker.tickMethod = (callback) => {
+HEle.Ticker.tickMethod = callback => {
     setTimeout(() => {
         callback();
     }, 100);
 };
 ```
 
-## Ticker.maxUpdateCountPerTick
+## Ticker.maxUpdateTime
 
-This property tells how many updates the ticker should handle each tick.
+This property tells how long the updating can take each tick.
 
-## Ticker.maxClearCountPerTick
+## Ticker.maxClearTime
 
-This property tells how many clear checks the ticker should do each tick.
+This property tells how long the clear checking can take each tick.

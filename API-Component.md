@@ -191,7 +191,7 @@ This method is called before a component is updated. The return value of this me
 onDidUpdate(snapshot): void;
 ```
 
-This method is called after a component is updated and receives the snapshot returned by [`onWillUpdate`](#onwillupdate).
+This method receives the snapshot returned by [`onWillUpdate`](#onwillupdate) and is called after a component is updated.
 
 ## onWillUnmount
 
