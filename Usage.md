@@ -8,7 +8,7 @@ This is the simplest way to use `hele`. Just include the following script tag in
 <script crossorigin="anonymous" src="https://unpkg.com/hele"></script>
 ```
 
-By the way, this loads the latest version of `hele`. If you want to load a specified version, add `@` and the version you want to the url. (For more infomation about the CDN, see [unpkg.com](https://unpkg.com).)
+By the way, this loads the latest version of `hele`. If you want to load a specified version, add `@` and the version you want to the url. (For more information about the CDN, see [unpkg.com](https://unpkg.com).)
 
 ## Install from npm
 
