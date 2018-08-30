@@ -127,7 +127,7 @@ Several update requests submitted in one tick will be handled by `hele` together
 requestUpdate(callback): this;
 ```
 
-This method is similar to `update`, but it accepts a callback which will be called when the component is exactly being updated. The callback should receives the latest `state` and updates the it or returns a new one to replace it.
+This method is similar to [`update`](#update), but it accepts a callback which will be called when the component is exactly being updated. The callback should receives the latest `state` and updates the it or returns a new one to replace it.
 
 Please note that the `state` parameter is a shallow copy of the original one, so `state.foo++` is okay while `state.foo.bar++` will lead to a bug. If you want to modify some deep properties, please return a new state to replace the old one.
 
@@ -150,6 +150,14 @@ class Counter extends HEle.Component {
     }
 }
 ```
+
+## forceUpdate
+
+```ts
+forceUpdate(newState?): this;
+```
+
+This method is also similar to [`update`](#update) except that it forces a component to update.
 
 ## onWillMount
 
@@ -209,13 +217,13 @@ onDidUnmount(): void;
 
 This method will be called after the element of a component is removed. The life of the component ends here.
 
-## onUncaughtError
+## onCaughtError
 
 ```ts
-onUncaughtError(error): void;
+onCaughtError(error): void;
 ```
 
-This method is called when one of the following methods throws an error:
+This method is called when an error is thrown in one of the following methods:
 
 - onWillMount
 - onDidMount
@@ -226,7 +234,7 @@ This method is called when one of the following methods throws an error:
 - onWillUnmount
 - onDidUnmount
 
-The error will passed to this method, and by default, the method will report it to the console.
+The error will be passed to this method and by default the method will throw it to let it be caught by the parent.
 
 ## createRef
 
