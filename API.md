@@ -40,13 +40,22 @@ The value of this prop must be a [reference](#helereference). The `current` prop
 
 This prop can be either a string or an array. If it is any array, then only the strings in it will be joined together and set to the element. (It only works if `type` is a string.)
 
-### on
+### on*
 
 A prop whose name starts with `'on'` means an event listener. The event name after `'on'` is case-sensitive(it will be directly passed to `element.addEventListener`), and it can be followed with one or more options(`'capture'`, `'nonpassive'` or `'once'`), for example, `'ontouchmoveNonpassiveCapture'`, `'onDOMContentLoadedOnce'` and so on. (It only works if `type` is a string too.)
 
 ## children
 
-Other arguments will be the childNodes of the element if `type` is a string, or be passed to the component constructor/factory as `pr
+Other arguments will be the childNodes of the element if `type` is a string, or be passed to the component constructor/factory as `props.children`.
+
+## xmlns
+
+This prop is used to specify the namespace while creating an element and only works when `type` is a string. (Namespaces can be inherited unless you set `no-xmlns` to true.)
+
+## no-xmlns
+
+When this prop is set to true on an element, the namespace will be ignored while creating it.
+
 # createFactory
 
 ```ts
